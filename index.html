@@ -682,8 +682,8 @@ $('#calcBtn').addEventListener('click', async ()=>{
         '<div class="badge '+r.status+'">'+(r.within?'Within':'Exceeds')+'</div></div>'+
         '<div class="measure-bar"><span class="'+r.status+'" style="width:'+pct.toFixed(1)+'%"></span></div></div>';
     }).join('');
-    const allWithin=results.every(r=>r.within);
-    $('#resultBar').className='result-bar '+(allWithin?'within':'exceeds');
+    const allWithin=results.every(r=>r.within), allExceed=results.every(r=>!r.within);
+    $('#resultBar').className='result-bar '+(allWithin?'within':allExceed?'exceeds':'slight');
     $('#analysis').classList.remove('hidden'); $('#analysisEmpty').classList.add('hidden');
     status.className='status-line'; status.textContent='';
     drawMap(fac, chk, best);
