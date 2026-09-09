@@ -34,7 +34,7 @@
   .topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
   .topbar-inner{max-width:1400px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:34px;height:62px}
   .brand{display:flex;align-items:center;gap:11px}
-  .brand .logo{width:30px;height:30px;border-radius:7px;display:block}
+  .brand .logo{width:30px;height:30px;display:block}
   .brand .word{font-weight:600;font-size:15px;color:var(--navy);letter-spacing:-.2px;white-space:nowrap}
   .tabs{display:flex;gap:26px;height:100%}
   .tab{position:relative;background:none;border:none;font-family:inherit;font-size:14.5px;font-weight:500;color:var(--gray);padding:0;height:100%;cursor:pointer;display:flex;align-items:center;transition:color .15s}
@@ -85,11 +85,11 @@
   .split.hidden{display:none}
   .divider{height:1px;background:var(--line);margin:6px 0 20px}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;border:none;border-radius:var(--r);padding:11px 18px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:background .14s, transform .04s}
-  .btn:hover{background:var(--navy-700)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;border:none;border-radius:var(--r);padding:11px 18px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:background .14s, transform .04s}
+  .btn:hover{background:var(--red-700)}
   .btn:active{transform:translateY(1px)}
   .btn.full{width:100%}
-  .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line-2)}
+  .btn.ghost{background:#fff;color:var(--red);border:1px solid var(--line-2)}
   .btn.ghost:hover{background:#f2f2f5}
 
   .seg{display:inline-flex;background:var(--surface);border-radius:10px;padding:3px;gap:3px;margin:0 0 18px;max-width:100%;flex-wrap:wrap}
@@ -99,6 +99,7 @@
 
   .head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .head-actions .btn{padding:10px 15px;font-size:13.5px}
+  #importBtn, #exportBtn{color:var(--navy)}
 
   /* CSV help tooltip */
   .tip-wrap{position:relative;display:inline-flex;outline:none}
@@ -142,9 +143,7 @@
   .pager .controls span.enabled:hover{color:var(--red)}
 
   /* ---------- Distance page ---------- */
-  .query-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:20px;align-items:end}
-  .q-action .btn{min-width:210px;padding:12px 22px}
-  .results-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:34px;align-items:start;margin-top:26px}
+  .results-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:34px;align-items:start;margin-top:26px}
   .section-label{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--gray-2);font-weight:600;margin:0 0 14px}
   .section-label.spaced{margin-top:26px}
   .map-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
@@ -200,7 +199,7 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .hidden{display:none}
 
-  @media (max-width:1080px){ .query-row{grid-template-columns:1fr} .q-action .btn{width:100%} .results-grid{grid-template-columns:1fr} #map,.map-placeholder{height:400px} .split{grid-template-columns:1fr} .topbar-inner,.container{padding-left:20px;padding-right:20px} }
+  @media (max-width:1080px){ .results-grid{grid-template-columns:1fr} #map,.map-placeholder{height:400px} .split{grid-template-columns:1fr} .topbar-inner,.container{padding-left:20px;padding-right:20px} }
 </style>
 </head>
 <body>
@@ -224,24 +223,20 @@
     <h1 class="page-title">Distance Calculator</h1>
     <p class="page-sub">Check the distance from any address to a registered facility location.</p>
 
-    <div class="query-row">
-      <div class="q-field">
-        <label class="field-label" for="qFacility">Target Facility</label>
-        <select id="qFacility"></select>
-      </div>
-      <div class="q-field">
-        <label class="field-label" for="qAddress">Address to Check</label>
-        <input type="text" id="qAddress" placeholder="Street, City, State, ZIP" />
-      </div>
-      <div class="q-action">
-        <button class="btn" id="calcBtn">Calculate Distance</button>
-      </div>
-    </div>
-    <div class="status-line" id="calcStatus"></div>
-
     <div class="results-grid">
       <div class="analysis-col">
-        <div class="section-label">Proximity Analysis</div>
+        <div class="field">
+          <label class="field-label" for="qFacility">Target Facility</label>
+          <select id="qFacility"></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="qAddress">Address to Check</label>
+          <input type="text" id="qAddress" placeholder="Street, City, State, ZIP" />
+        </div>
+        <button class="btn full" id="calcBtn">Calculate Distance</button>
+        <div class="status-line" id="calcStatus"></div>
+
+        <div class="section-label spaced">Proximity Analysis</div>
         <div id="analysisEmpty" class="analysis-empty">Run a calculation to see the proximity analysis.</div>
         <div id="analysis" class="hidden">
           <div class="result-card">
